@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King of the Ebro</title>
+<meta name="description" content="King of the Ebro, festival de cultura urbana de Miranda de Ebro organizado por la Asociación Cultural La Lokomotora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: callejero, directo y orgulloso de barrio; habla como el dossier, sin vender humo.
+IDEA: el dossier impreso hecho pared: carteles pegados, cortes diagonales como en sus páginas, marcador amarillo.
+PICTURE: la calavera coronada sobre el callejón oscuro de la portada, con el collage de colectivos detrás.
+COLOUR and TYPE: negro de la marca, oro de la corona #FDB80C, gris hormigón; The Macabre (de su logo) solo para los nombres, Anton como su Gobold, Barlow para leer.
+LAYOUT: una página larga en bloques numerados como el índice del dossier, con nav fija, carrusel de carteles, línea de ediciones y cierre con P.D.
+*/
+@font-face{font-family:"Macabre";src:url(assets/fonts/the-macabre-subset.woff) format("woff");font-display:swap}
+:root{color-scheme:dark;--bg:#000;--ink:#f4f2ec;--mute:#b9b5ab;--gold:#fdb80c;--gold2:#e59500;--wall:#1b1b1a;--wall2:#262624;--line:#3a3936}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0;position:relative}
+.h,.num{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;text-wrap:balance;margin:0}
+.h{font-size:clamp(34px,5vw,52px)}
+.brand{font-family:Macabre,Anton,Impact,sans-serif;font-weight:400;line-height:.95;color:var(--gold)}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--ink);max-width:62ch}
+p{max-width:66ch;margin:0 0 1em}
+.mark{background:var(--gold);color:#000;padding:0 .25em;border-radius:2px 6px 3px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 22px;border:2px solid var(--gold);background:var(--gold);color:#000;font:700 17px Barlow,sans-serif;text-decoration:none;cursor:pointer;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--gold2)}
+.btn:hover{transform:rotate(0) translate(-1px,-1px);box-shadow:6px 6px 0 var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold);box-shadow:none}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;box-shadow:none}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.nav .logo{flex:none;width:44px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav ul li{flex:none}.nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:600;white-space:nowrap;color:var(--mute)}
+.nav ul a:hover,.nav ul a.on{color:var(--gold)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px;flex:none}
+/* hero */
+.hero{position:relative;min-height:min(88vh,860px);display:grid;align-items:center;overflow:hidden;background:#000}
+.hero .bg{position:absolute;inset:0;background:url(assets/img/hero-callejon.jpg) center/cover;opacity:.55}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0 30%,transparent 75%),linear-gradient(0deg,#000,transparent 40%)}
+.hero .coll{position:absolute;right:-4%;top:6%;width:min(46vw,560px);opacity:.16;filter:grayscale(1)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:56px;width:100%}
+.kicker{font-family:Anton,sans-serif;font-size:clamp(20px,2.2vw,28px);margin:0 0 10px}
+.hero .brand{font-size:clamp(64px,10vw,140px);margin:0 0 28px}
+.checks{list-style:none;padding:0;margin:0 0 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;max-width:560px}
+.checks li{display:flex;gap:10px;align-items:baseline;font-weight:600}
+.checks li::before{content:"✔";color:var(--gold);font-size:1.1em;flex:none}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.stamp{width:100%;max-width:440px;justify-self:center;animation:stamp .9s cubic-bezier(.2,1.6,.4,1) .15s both}
+@keyframes stamp{from{opacity:0;transform:scale(1.5) rotate(-8deg)}to{opacity:1;transform:none}}
+/* marquee */
+.marq{background:var(--gold);color:#000;overflow:hidden;transform:rotate(-1.2deg);margin:-14px -2vw 0;position:relative;z-index:2;border-block:3px solid #000}
+.marq p{margin:0;max-width:none;padding:10px 0 2px max(5vw,20px);font-weight:700;font-size:14px}
+.track{display:flex;width:max-content;animation:run 38s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{font-family:Anton,sans-serif;font-size:clamp(22px,2.6vw,32px);padding:4px 20px 10px;white-space:nowrap}
+.track span::after{content:"★";margin-left:40px;font-size:.6em;vertical-align:middle}
+@keyframes run{to{transform:translateX(-50%)}}
+/* section heads */
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.num{font-size:clamp(56px,8vw,104px);color:var(--gold);line-height:.85}
+.head p{grid-column:2;margin:10px 0 0;color:var(--mute)}
+.slash{background:var(--wall);clip-path:polygon(0 0,100% 40px,100% 100%,0 calc(100% - 40px));padding-block:clamp(90px,10vw,140px)}
+/* quienes */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.loko{display:flex;gap:22px;align-items:center;margin-bottom:28px}
+.loko img{width:84px;flex:none}
+.loko .brand{font-size:clamp(40px,5vw,64px);color:var(--ink)}
+.loko small{display:block;font-weight:700;color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:28px;background:var(--line);border:2px solid var(--line)}
+.facts div{background:#000;padding:18px 16px}
+.facts b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(28px,3vw,40px);color:var(--gold);line-height:1.1}
+.facts span{font-size:15px;color:var(--mute)}
+.photos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.photos img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.photos .big{grid-column:1/-1;aspect-ratio:16/9}
+.photos figure{margin:0;position:relative}
+.photos figcaption{position:absolute;left:10px;bottom:10px;background:#000;padding:2px 8px;font-size:14px;font-weight:600}
+/* que hacemos */
+.elems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:36px 0}
+.el{border:2px solid var(--ink);padding:18px 16px 16px;background:#000;transform:rotate(var(--r,0deg))}
+.el svg{width:64px;height:64px;stroke:var(--gold);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.el h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;margin:0 0 4px;line-height:1.1}
+.el p{font-size:15px;color:var(--mute);margin:0}
+.zones{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.zones li{border:1px solid var(--line);padding:6px 12px;font-weight:600;font-size:15px;background:var(--wall2)}
+.zones li.home{background:var(--gold);color:#000;border-color:var(--gold)}
+/* carrusel */
+.car-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:56px 0 18px}
+.car-top h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,3vw,34px);margin:0}
+.ctrl{display:flex;gap:8px}
+.ctrl button{min-width:48px;min-height:48px;border:2px solid var(--ink);background:#000;color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer;padding:0 14px}
+.ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:thin;scrollbar-color:var(--gold) var(--wall2)}
+.rail figure{flex:0 0 auto;scroll-snap-align:start;margin:0;width:clamp(200px,22vw,250px);transform:rotate(var(--r,0deg));background:#f4f2ec;padding:8px 8px 10px;box-shadow:6px 6px 0 #000}
+.rail img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.rail figcaption{color:#000;font-weight:700;font-size:15px;padding-top:8px;line-height:1.25}
+/* KOTE */
+.kote{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.kote .badge{position:sticky;top:96px}
+.kote .brand{font-size:clamp(48px,6vw,84px);margin:8px 0 20px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold)}
+.tl li{position:relative;padding:0 0 34px 28px}
+.tl li::before{content:"";position:absolute;left:-11px;top:6px;width:19px;height:19px;background:#000;border:3px solid var(--gold);transform:rotate(45deg)}
+.tl .yr{font-family:Anton,sans-serif;font-size:32px;color:var(--gold);line-height:1}
+.tl h3{font-size:20px;margin:6px 0 6px}
+.tl p{color:var(--mute);margin:0}
+.eds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.eds a{display:block;text-decoration:none;font-weight:700;font-size:15px}
+.eds img{aspect-ratio:3/4;width:100%;object-fit:cover;object-position:top;border:2px solid var(--line);margin-bottom:6px}
+.eds a:hover img{border-color:var(--gold)}
+/* multimedia */
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vid{text-decoration:none;display:block;background:#000;border:2px solid var(--line)}
+.vid:hover{border-color:var(--gold)}
+.vid .th{position:relative;aspect-ratio:16/10;overflow:hidden}
+.vid .th img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.6);transition:filter .3s}
+.vid:hover .th img{filter:none}
+.vid .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.vid .play::after{content:"";border-left:20px solid #000;border-block:12px solid transparent;margin-left:6px}
+.vid .yr{position:absolute;left:10px;top:6px;font-family:Anton,sans-serif;font-size:30px;color:#fff}
+.vid .t{padding:12px 14px 14px;font-weight:700;line-height:1.3}
+.vid .t small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.gal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,72px);background:var(--wall2);padding:clamp(20px,3vw,36px);border:2px solid var(--line)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.strip img{aspect-ratio:1;object-fit:cover;width:100%}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+/* contacto */
+.contact{background:var(--gold);color:#000;clip-path:polygon(0 40px,100% 0,100% 100%,0 100%);padding-top:clamp(100px,10vw,150px)}
+.contact .num{color:#000}
+.contact .head p{color:#000}
+.contact .two{align-items:center}
+.mail{font-family:Anton,sans-serif;font-size:clamp(22px,2.7vw,38px);line-height:1.1;overflow-wrap:anywhere;text-decoration:none;display:block;margin:6px 0 16px}
+.mail:hover{text-decoration:underline}
+.contact .btn{background:#000;color:var(--gold);border-color:#000;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.socials{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.socials a{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 18px;background:#000;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;transform:rotate(var(--r,0deg))}
+.socials a:hover{color:var(--gold)}
+.socials svg{width:26px;height:26px;fill:currentColor;flex:none}
+.socials small{margin-left:auto;color:var(--mute);font-weight:400;font-size:14px}
+.ps{margin-top:40px;padding-top:20px;border-top:3px dashed #000;font-size:19px;max-width:none}
+.ps b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;margin-right:6px}
+#toast{display:inline-block;margin-left:10px;font-weight:700}
+footer{background:#000;padding:36px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{width:52px}
+@media(max-width:980px){.elems{grid-template-columns:repeat(2,minmax(0,1fr))}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.eds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.two,.kote,.gal{grid-template-columns:minmax(0,1fr)}.stamp{max-width:260px;grid-row:1;justify-self:start}.kote .badge{position:static}.nav .btn{display:none}}
+@media(max-width:600px){body{font-size:16px}.checks{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div{display:flex;gap:12px;align-items:baseline}.vids{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.head p{grid-column:1}.el{transform:none}.eds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Inicio"><img class="logo" src="assets/img/kote-logo.png" alt=""></a>
+    <ul>
+      <li><a href="#quienes-somos">Quiénes somos</a></li>
+      <li><a href="#que-hacemos">Qué hacemos</a></li>
+      <li><a href="#king-of-the-ebro">King of the Ebro</a></li>
+      <li><a href="#multimedia">Multimedia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn" href="#contacto">Hablemos</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="bg" aria-hidden="true"></div>
+  <img class="coll" src="assets/img/colectivos.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Festival de cultura urbana en Miranda de Ebro</p>
+      <h1 class="brand">KING OF THE EBRO</h1>
+      <ul class="checks">
+        <li>Batallas de freestyle</li>
+        <li>Conciertos y showcases</li>
+        <li>Break, graffiti, MC y DJ</li>
+        <li>Sin ánimo de lucro, abierto a todo el mundo</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn" href="#contacto">Colabora con el festival</a>
+        <a class="btn ghost" href="#multimedia">Ver los aftermovies</a>
+      </div>
+    </div>
+    <img class="stamp" src="assets/img/kote-logo.png" alt="Logo de King of the Ebro: calavera con corona dorada">
+  </div>
+</header>
+
+<div class="marq" aria-label="Artistas y colectivos que han pasado por nuestros eventos">
+  <p>Han pasado por nuestros escenarios</p>
+  <div class="track" id="track"></div>
+</div>
+
+<main>
+<section class="band" id="quienes-somos">
+  <div class="wrap two">
+    <div>
+      <div class="head"><span class="num">1.</span><h2 class="h">¿Quiénes somos?</h2></div>
+      <div class="loko">
+        <img src="assets/img/lokomotora-logo.png" alt="Logo de La Lokomotora">
+        <div><small>Asociación cultural</small><span class="brand">LA LOKOMOTORA</span></div>
+      </div>
+      <p class="lede">La asociación nace en 2017 para cubrir una necesidad perdida hace mucho tiempo en Miranda de Ebro: <span class="mark">dar visibilidad a la cultura urbana local</span> y del entorno.</p>
+      <p>Lo hacemos con conciertos, actividades y competiciones de freestyle, en barrios, fiestas, bares, salas y donde haga falta.</p>
+      <p>Cada evento parte de una idea: esta cultura nació en las calles y cualquiera podía disfrutar de ella. Por eso todo se organiza <span class="mark">sin ningún ánimo de lucro</span>. Cultura alternativa y accesible para todo el mundo.</p>
+      <div class="facts">
+        <div><b>2017</b><span>Año de nacimiento</span></div>
+        <div><b>0 €</b><span>Ánimo de lucro</span></div>
+        <div><b>MDE</b><span>Miranda de Ebro, Burgos</span></div>
+      </div>
+    </div>
+    <div class="photos">
+      <figure class="big"><img src="assets/img/foto-publico.jpg" alt="Público rodeando una batalla de freestyle"></figure>
+      <figure><img src="assets/img/foto-batalla.jpg" alt="MCs en el escenario durante una batalla" style="aspect-ratio:1"><figcaption>Batalla en directo</figcaption></figure>
+      <figure><img src="assets/img/foto-concierto.jpg" alt="Concierto con el público lleno" style="aspect-ratio:1"><figcaption>Concierto</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band slash" id="que-hacemos">
+  <div class="wrap">
+    <div class="head"><span class="num">2.</span><h2 class="h">¿Qué hacemos?</h2>
+      <p>La improvisación sobre el escenario es nuestro eje central.</p></div>
+    <div class="two">
+      <p class="lede">En los últimos años los conciertos y showcases han ganado protagonismo, pero el corazón sigue siendo <span class="mark">nuestra competición de freestyle</span>, con retos y formatos para todos los participantes, que el público disfruta de principio a fin.</p>
+      <div>
+        <p>Nos hemos movido a lo largo y ancho de la península para clasificar participantes, atraer talento de cualquier barrio y crear sinergias con colectivos movidos por amor a la música.</p>
+        <ul class="zones" aria-label="Comunidades donde hemos estado">
+          <li class="home">Castilla y León</li><li>Madrid</li><li>Aragón</li><li>Comunidad Valenciana</li><li>Euskadi</li><li>La Rioja</li><li>Cantabria</li><li>y más</li>
+        </ul>
+      </div>
+    </div>
+    <div class="elems" id="elems"></div>
+
+    <div class="car-top">
+      <h3>Algunos de nuestros eventos</h3>
+      <div class="ctrl">
+        <button id="prev" aria-label="Cartel anterior">←</button>
+        <button id="pause" aria-pressed="false">Pausar</button>
+        <button id="next" aria-label="Cartel siguiente">→</button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Carteles de eventos de La Lokomotora"></div>
+  </div>
+</section>
+
+<section class="band" id="king-of-the-ebro">
+  <div class="wrap">
+    <div class="head"><span class="num">3.</span><h2 class="h">King of the Ebro</h2></div>
+    <div class="kote">
+      <div class="badge">
+        <img src="assets/img/kote-logo.png" alt="" style="width:min(260px,60%)">
+        <p class="brand">KING OF THE EBRO</p>
+        <p class="lede">De circuito de skate a <span class="mark">festival de cultura urbana</span> con público fiel.</p>
+      </div>
+      <div>
+        <ol class="tl">
+          <li><span class="yr">2017</span><h3>Nace como circuito interprovincial de skate</h3>
+            <p>La Lokomotora se suma para poner el sonido: batallas de freestyle y conciertos del propio colectivo.</p></li>
+          <li><span class="yr">Clasificatorias</span><h3>Jornadas de ocio alternativo en cada ciudad</h3>
+            <p>En cada parada se clasificaban los mejores participantes para la gran final en Miranda de Ebro.</p></li>
+          <li><span class="yr">Hoy</span><h3>El festival crece y toma nuevos rumbos</h3>
+            <p>Gracias a su ubicación, a un público fiel y al apoyo de patrocinadores y colectivos, en pleno auge de los festivales de música urbana.</p></li>
+        </ol>
+        <p style="font-weight:700;margin:8px 0 4px">Carteles de las ediciones</p>
+        <div class="eds" id="eds"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band slash" id="multimedia">
+  <div class="wrap">
+    <div class="head"><span class="num">4.</span><h2 class="h">Multimedia</h2>
+      <p>Así se vive desde dentro. Los vídeos se abren en YouTube.</p></div>
+    <div class="vids" id="vids"></div>
+    <div class="gal">
+      <div class="strip">
+        <img src="assets/img/foto-concierto.jpg" alt="">
+        <img src="assets/img/foto-batalla.jpg" alt="">
+        <img src="assets/img/foto-publico.jpg" alt="">
+      </div>
+      <div>
+        <h3 class="h" style="font-size:clamp(28px,3vw,36px)">Galería de fotos</h3>
+        <p>Todas las fotos de nuestros eventos, en alta calidad y listas para descargar.</p>
+        <a class="btn" id="drive" href="#">Abrir la galería en Drive</a>
+        <p class="note" id="drive-note">Enlace de Drive pendiente de añadir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div class="head"><span class="num">5.</span><h2 class="h">Contacto</h2>
+      <p>Estaremos encantados de darte toda la información y definir propuestas viables y acordes a los valores del festival.</p></div>
+    <div class="two">
+      <div>
+        <p style="font-weight:700;margin:0">Escríbenos</p>
+        <a class="mail" href="mailto:lalokomotora947@gmail.com?subject=Colaboraci%C3%B3n%20La%20Lokomotora">lalokomotora947@gmail.com</a>
+        <button class="btn" id="copy">Copiar email</button><span id="toast" role="status"></span>
+      </div>
+      <ul class="socials" id="socials"></ul>
+    </div>
+    <p class="ps"><b>P.D.</b>Gracias por tu tiempo. Nos vemos en la calle.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/img/lokomotora-logo.png" alt="La Lokomotora">
+    <span>King of the Ebro, un festival de la Asociación Cultural La Lokomotora en Miranda de Ebro</span>
+    <a href="#inicio">Volver arriba</a>
+  </div>
+</footer>
+
+<script>
+{
+const DRIVE_URL = ""; // pega aquí el enlace de la carpeta de Drive con las fotos
+
+const artists=["Sho-Hai","Falsalarma","La Excepción","Juaninacka","Original Juan","Erick Hervé","Gordo del Funk","Piezas","Jayder","Dano","Sutan Klan","La 13 Style","Miranda Hoodtrotters"];
+const track=document.getElementById('track');
+const row=artists.map(a=>`<span>${a}</span>`).join('');
+track.innerHTML=row+row;
+
+const doodle={
+  "Break-Dance":'<circle cx="34" cy="12" r="6"/><path d="M34 18 28 36 40 46M28 36 14 30M31 26 46 20M40 46 50 58M28 36 22 56"/>',
+  "Graffiti":'<rect x="22" y="22" width="20" height="36" rx="3"/><path d="M26 22v-6h12v6M30 16v-5h4"/><path d="M48 14c4 2 6 5 5 9M52 8c6 3 9 8 8 14" stroke-dasharray="3 5"/>',
+  "MC":'<rect x="24" y="6" width="16" height="26" rx="8"/><path d="M18 26c0 9 6 14 14 14s14-5 14-14M32 40v14M22 58h20"/>',
+  "DJ":'<circle cx="28" cy="34" r="20"/><circle cx="28" cy="34" r="4"/><path d="M28 20a14 14 0 0 1 14 14M50 10l6 24-8 4"/>'
+};
+const elems=[["Break-Dance","Baile en el suelo, en el corro y frente al público."],["Graffiti","Paredes y lienzos pintados durante el evento."],["MC","Batallas de freestyle y conciertos en directo."],["DJ","Los platos que ponen el ritmo a todo lo demás."]];
+document.getElementById('elems').innerHTML=elems.map(([t,d],i)=>`<div class="el" style="--r:${[-1.5,1,-.5,1.5][i]}deg"><svg viewBox="0 0 64 64" aria-hidden="true">${doodle[t]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const posters=[["cartel-carnaval-battle","Carnaval Battle"],["cartel-esperpento","Showcase en El Esperpento"],["cartel-batallas-de-gallos","Batallas de Gallos"],["cartel-inocentes-day","Inocente's Day"],["cartel-batallas-2019","Batallas de Gallos 2019"],["cartel-hiphop-jam","Hip-Hop Jam"],["cartel-bombazo-battles","Bombazo Battles"],["cartel-urban-cufu","Urban Cufu, Zaragoza"],["cartel-gansta-party","Gansta Party"]];
+const rail=document.getElementById('rail');
+rail.innerHTML=posters.map(([f,t],i)=>`<figure style="--r:${i%2?1.2:-1.2}deg"><img src="assets/img/${f}.jpg" alt="Cartel de ${t}"><figcaption>${t}</figcaption></figure>`).join('');
+const step=d=>{const w=rail.firstElementChild.getBoundingClientRect().width+18;
+  const end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;
+  if(d>0&&end)rail.scrollTo({left:0,behavior:'smooth'});else rail.scrollBy({left:d*w,behavior:'smooth'})};
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false;
+const pb=document.getElementById('pause');
+const setP=p=>{paused=p;pb.textContent=p?'Reanudar':'Pausar';pb.setAttribute('aria-pressed',p)};setP(paused);
+pb.onclick=()=>setP(!paused);
+document.getElementById('prev').onclick=()=>{step(-1);setP(true)};
+document.getElementById('next').onclick=()=>{step(1);setP(true)};
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+rail.addEventListener('pointerenter',()=>hover=true);rail.addEventListener('pointerleave',()=>hover=false);
+rail.addEventListener('touchstart',()=>setP(true),{passive:true});
+setInterval(()=>{if(!paused&&!hover&&!document.hidden)step(1)},3500);
+
+const eds=[["kote-2019","2019"],["kote-2021-a","2021"],["kote-2021-b","2021, día 2"],["kote-2022","2022"],["kote-2024","2024"]];
+document.getElementById('eds').innerHTML=eds.map(([f,t])=>`<a href="assets/img/${f}.jpg" target="_blank" rel="noopener"><img src="assets/img/${f}.jpg" alt="Cartel de King of the Ebro ${t}">${t}</a>`).join('');
+
+const vids=[["2021","King of the Ebro 2021","Aftermovie","https://www.youtube.com/watch?v=fXdpSOOoOBE&t=28s","kote-2021-a"],
+["2023","King of the Ebro 2023","Aftermovie","https://www.youtube.com/watch?v=79pshG9bPZU","foto-concierto"],
+["2024","King of the Ebro 2024","Aftermovie","https://www.youtube.com/watch?v=QgeJbq8oMck","kote-2024"],
+["2024","Ebro Battle Grounds","Batallas de freestyle","https://www.youtube.com/watch?v=ygV8SxKenNg&list=PLJtvgOjSxLrkbRfV5n1jSEVMRtoxnGWV4&index=3","foto-batalla"]];
+document.getElementById('vids').innerHTML=vids.map(([y,t,s,u,img])=>`<a class="vid" href="${u}" target="_blank" rel="noopener"><div class="th"><img src="assets/img/${img}.jpg" alt=""><span class="yr">${y}</span><span class="play" aria-hidden="true"></span></div><div class="t">${t}<small>${s} en YouTube</small></div></a>`).join('');
+
+const drive=document.getElementById('drive'),dn=document.getElementById('drive-note');
+if(DRIVE_URL){drive.href=DRIVE_URL;drive.target='_blank';drive.rel='noopener';dn.remove()}
+else{drive.setAttribute('aria-disabled','true');drive.addEventListener('click',e=>e.preventDefault())}
+
+const ico={
+ ig:'<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',
+ tt:'<path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/>',
+ fb:'<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/>',
+ yt:'<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/>'
+};
+const soc=[["ig","@lalokomotoramde","Instagram","https://www.instagram.com/lalokomotoramde/"],["tt","@lalokomotora_mde","TikTok","https://www.tiktok.com/@lalokomotora_mde"],["fb","LaLokomotoraMDE","Facebook","https://www.facebook.com/LaLokomotoraMDE/"],["yt","@LaLokomotora","YouTube","https://www.youtube.com/@LaLokomotora"]];
+document.getElementById('socials').innerHTML=soc.map(([k,h,n,u],i)=>`<li><a href="${u}" target="_blank" rel="noopener" style="--r:${[-.8,.6,-.4,.8][i]}deg"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>${h}<small>${n}</small></a></li>`).join('');
+
+const toast=document.getElementById('toast');
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText('lalokomotora947@gmail.com');toast.textContent='Email copiado'}
+  catch(e){toast.textContent='Selecciona el email y cópialo a mano'}
+  setTimeout(()=>toast.textContent='',2500)};
+
+const links=[...document.querySelectorAll('.nav ul a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
