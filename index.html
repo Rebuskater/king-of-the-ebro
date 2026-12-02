@@ -283,7 +283,7 @@ footer img{width:52px}
 <section class="band slash" id="multimedia">
   <div class="wrap">
     <div class="head"><span class="num">4.</span><h2 class="h">Multimedia</h2>
-      <p>Así se vive desde dentro. Los vídeos se abren en YouTube.</p></div>
+      <p>Así se vive desde dentro.</p></div>
     <div class="vids" id="vids"></div>
     <div class="gal">
       <div class="strip">
@@ -293,9 +293,8 @@ footer img{width:52px}
       </div>
       <div>
         <h3 class="h" style="font-size:clamp(28px,3vw,36px)">Galería de fotos</h3>
-        <p>Todas las fotos de nuestros eventos, en alta calidad y listas para descargar.</p>
+        <p>To do Julk: Link a Drive con fotos por carpetas</p>
         <a class="btn" id="drive" href="#">Abrir la galería en Drive</a>
-        <p class="note" id="drive-note">Enlace de Drive pendiente de añadir.</p>
       </div>
     </div>
   </div>
@@ -370,8 +369,8 @@ const vids=[["2021","King of the Ebro 2021","Aftermovie","https://www.youtube.co
 ["2024","Ebro Battle Grounds","Batallas de freestyle","https://www.youtube.com/watch?v=ygV8SxKenNg&list=PLJtvgOjSxLrkbRfV5n1jSEVMRtoxnGWV4&index=3","foto-batalla"]];
 document.getElementById('vids').innerHTML=vids.map(([y,t,s,u,img])=>`<a class="vid" href="${u}" target="_blank" rel="noopener"><div class="th"><img src="assets/img/${img}.jpg" alt=""><span class="yr">${y}</span><span class="play" aria-hidden="true"></span></div><div class="t">${t}<small>${s} en YouTube</small></div></a>`).join('');
 
-const drive=document.getElementById('drive'),dn=document.getElementById('drive-note');
-if(DRIVE_URL){drive.href=DRIVE_URL;drive.target='_blank';drive.rel='noopener';dn.remove()}
+const drive=document.getElementById('drive');
+if(DRIVE_URL){drive.href=DRIVE_URL;drive.target='_blank';drive.rel='noopener'}
 else{drive.setAttribute('aria-disabled','true');drive.addEventListener('click',e=>e.preventDefault())}
 
 const ico={
